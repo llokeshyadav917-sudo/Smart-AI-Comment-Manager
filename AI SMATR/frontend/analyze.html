@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,initial-scale=1"
+    >
+
+    <title>Analyze | CommentIQ</title>
+
+    <link
+        rel="stylesheet"
+        href="analyze.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================== -->
+<!-- HEADER -->
+<!-- ========================================== -->
+
+<header>
+
+    <a
+        href="index.html"
+        class="brand"
+    >
+        ✦ Comment<span>IQ</span>
+    </a>
+
+
+    <a href="index.html">
+        ← Dashboard
+    </a>
+
+</header>
+
+
+
+<!-- ========================================== -->
+<!-- MAIN -->
+<!-- ========================================== -->
+
+<main>
+
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <p>
+            AI ANALYSIS STUDIO
+        </p>
+
+
+        <h1>
+
+            Understand every
+
+            <span>
+                comment.
+            </span>
+
+        </h1>
+
+
+        <div
+            id="statusMessage"
+            class="status"
+        ></div>
+
+    </section>
+
+
+
+    <!-- ========================================== -->
+    <!-- WORKSPACE -->
+    <!-- ========================================== -->
+
+    <section class="workspace">
+
+
+        <!-- ========================================== -->
+        <!-- INPUT CARD -->
+        <!-- ========================================== -->
+
+        <div class="input-card">
+
+
+            <!-- TABS -->
+
+            <div class="tabs">
+
+                <b>
+                    Input comments
+                </b>
+
+
+                <button id="voiceButton">
+                    🎙 Speak
+                </button>
+
+            </div>
+
+
+
+            <!-- ========================================== -->
+            <!-- YOUTUBE COMMENT FETCHER -->
+            <!-- ========================================== -->
+
+            <div class="youtube-section">
+
+                <label for="youtubeUrl">
+
+                    📺 YouTube Video URL
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="youtubeUrl"
+                    placeholder="Paste YouTube video URL here..."
+                >
+
+
+                <button
+                    type="button"
+                    id="fetchCommentsButton"
+                >
+
+                    ▶ Fetch Comments
+
+                </button>
+
+
+                <p
+                    id="youtubeStatus"
+                ></p>
+
+            </div>
+
+
+
+            <!-- ========================================== -->
+            <!-- COMMENTS TEXTAREA -->
+            <!-- ========================================== -->
+
+            <textarea
+                id="commentsInput"
+                placeholder="One comment per line...
+
+Amazing product!
+This is spam, visit my profile.
+Can you explain the price?"
+            ></textarea>
+
+
+
+            <!-- ========================================== -->
+            <!-- FILE UPLOAD -->
+            <!-- ========================================== -->
+
+            <div
+                class="upload"
+                id="dropZone"
+            >
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".txt,.csv"
+                >
+
+
+                <strong>
+                    Drop a .txt or .csv file here
+                </strong>
+
+
+                <span id="fileName">
+
+                    or choose a file
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ========================================== -->
+            <!-- ANALYZE BUTTON -->
+            <!-- ========================================== -->
+
+            <button
+                id="analyzeButton"
+                class="analyze"
+            >
+
+                ✦ Analyze comments
+
+            </button>
+
+
+
+            <!-- LOADING -->
+
+            <div
+                id="loading"
+                class="loading hidden"
+            >
+
+                <div class="progress">
+
+                    <i id="progressBar"></i>
+
+                </div>
+
+
+                <span id="progressText">
+
+                    Preparing AI analysis...
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ========================================== -->
+        <!-- TIPS -->
+        <!-- ========================================== -->
+
+        <aside class="tips">
+
+            <p class="eyebrow">
+                WHAT HAPPENS NEXT
+            </p>
+
+
+            <h3>
+                From raw comments to insight.
+            </h3>
+
+
+            <ol>
+
+                <li>
+                    Comments are grouped for efficient AI
+                    processing.
+                </li>
+
+
+                <li>
+                    Each comment gets one category and
+                    confidence score.
+                </li>
+
+
+                <li>
+                    Your dashboard stores the result and
+                    updates statistics.
+                </li>
+
+            </ol>
+
+
+            <div class="categories">
+
+                Positive · Negative · Spam · General
+
+                <br>
+
+                Abusive · Question · Complaint · Emotional
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+
+    <!-- ========================================== -->
+    <!-- RESULTS -->
+    <!-- ========================================== -->
+
+    <section
+        id="resultsSection"
+        class="results hidden"
+    >
+
+        <div class="result-head">
+
+            <div>
+
+                <p class="eyebrow">
+                    COMPLETE
+                </p>
+
+
+                <h2>
+                    Analysis results
+                </h2>
+
+            </div>
+
+
+        
+        </div>
+
+
+        <div
+            id="summaryCards"
+            class="summary-cards"
+        ></div>
+
+
+        <div
+            id="resultsContainer"
+        ></div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    type="module"
+    src="analyze.js"
+></script>
+
+
+</body>
+
+</html>

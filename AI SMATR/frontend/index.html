@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CommentIQ | Smart AI Comment Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <a class="brand" href="index.html">
+                ✦ Comment<span>IQ</span>
+            </a>
+
+            <nav>
+
+                <a class="active" href="#dashboard">
+                    ▦ <span>Dashboard</span>
+                </a>
+
+                <a href="analyze.html">
+                    ✦ <span>Analyze</span>
+                </a>
+
+                <a href="#history">
+                    ◷ <span>History</span>
+                </a>
+
+                <a href="#assistant">
+                    ◌ <span>AI Assistant</span>
+                </a>
+
+            </nav>
+
+            <div class="side-bottom">
+
+                <button id="themeToggle">
+                    ☾ <span>Theme</span>
+                </button>
+
+                <!-- USER PROFILE -->
+
+                <div id="sidebarUserArea">
+
+                    <div class="user-section">
+
+                        <div class="user-profile">
+
+                            <div class="user-avatar">
+                                <span id="userInitial">U</span>
+                            </div>
+
+                            <div class="user-info">
+
+                                <span class="user-label">
+                                    Logged in as
+                                </span>
+
+                                <strong id="sidebarUserEmail">
+                                    Loading...
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <button id="logoutButton" class="logout-button">
+                            🚪 Logout
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main>
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <button class="mobile-menu">
+                    ☰
+                </button>
+
+                <div>
+
+                    <p class="eyebrow">
+                        WORKSPACE
+                    </p>
+
+                    <h1>
+                        Dashboard
+                    </h1>
+
+                    <p class="welcome-text">
+                        Welcome back to CommentIQ 👋
+                    </p>
+
+                </div>
+
+                <div class="top-actions">
+
+                    <span id="dashboardDate"></span>
+
+                    <a class="btn primary" href="analyze.html">
+                        ＋ New analysis
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= HERO ================= -->
+
+            <section id="dashboard" class="hero-card-new">
+
+                <div class="hero-content">
+
+                    <span class="pill">
+                        ✦ AI-POWERED MODERATION
+                    </span>
+
+                    <h2>
+                        Turn noisy conversations
+                        into <em>clear insights.</em>
+                    </h2>
+
+                    <p>
+                        Classify comments, uncover trends,
+                        generate thoughtful replies, and keep
+                        your community healthy from one
+                        intelligent workspace.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a class="btn primary" href="analyze.html">
+                            Analyze comments →
+                        </a>
+
+                        <a class="btn ghost" href="#history">
+                            View history
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI VISUAL -->
+
+                <div class="orb-wrap">
+
+                    <div class="orbit o1"></div>
+                    <div class="orbit o2"></div>
+
+                    <div class="ai-core">
+                        ✦
+                        <small>AI</small>
+                    </div>
+
+                    <div class="float-card c1">
+                        <span>Spam</span>
+                        <br>
+                        <b>Detected</b>
+                    </div>
+
+                    <div class="float-card c2">
+                        <b>98%</b>
+                        <br>
+                        <small>confidence</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= STATISTICS ================= -->
+
+            <section class="stats" id="stats">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        💬
+                    </div>
+
+                    <div>
+                        <span>
+                            Total Comments
+                        </span>
+
+                        <b id="totalStat">
+                            0
+                        </b>
+
+                        <small>
+                            Across saved analyses
+                        </small>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        🛡
+                    </div>
+
+                    <div>
+                        <span>
+                            Most Common
+                        </span>
+
+                        <b id="topCategory">
+                            —
+                        </b>
+
+                        <small>
+                            From your analysis history
+                        </small>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        📊
+                    </div>
+
+                    <div>
+                        <span>
+                            Analyses
+                        </span>
+
+                        <b id="analysisCount">
+                            0
+                        </b>
+
+                        <small>
+                            Saved on this device
+                        </small>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        ✨
+                    </div>
+
+                    <div>
+                        <span>
+                            AI Categories
+                        </span>
+
+                        <b>
+                            8
+                        </b>
+
+                        <small>
+                            Supported by AI
+                        </small>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ================= CHART + QUICK ACTIONS ================= -->
+
+            <section class="grid-two">
+
+
+                <!-- COMMENT TRENDS -->
+
+                <article class="panel chart-panel">
+
+                    <div class="panel-head">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                OVERVIEW
+                            </p>
+
+                            <h3>
+                                Comment Trends
+                            </h3>
+
+                        </div>
+
+                        <select id="chartFilter">
+
+                            <option value="all">
+                                All history
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div id="barChart" class="bar-chart">
+
+                        <div class="empty">
+                            Analyze comments to see
+                            your statistics.
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <article class="panel quick-panel">
+
+                    <div class="panel-head">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                QUICK ACTIONS
+                            </p>
+
+                            <h3>
+                                Start where you need
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick">
+
+                        <a href="analyze.html">
+
+                            <div class="quick-icon">
+                                ▶
+                            </div>
+
+                            <div>
+
+                                <b>
+                                    Start New Analysis
+                                </b>
+
+                                <span>
+                                    Analyze comments from a
+                                    new video
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </a>
+
+
+                        <a href="#history">
+
+                            <div class="quick-icon">
+                                ◷
+                            </div>
+
+                            <div>
+
+                                <b>
+                                    View History
+                                </b>
+
+                                <span>
+                                    Check previous analysis
+                                    results
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </a>
+
+
+                        <a href="#assistant">
+
+                            <div class="quick-icon">
+                                ✦
+                            </div>
+
+                            <div>
+
+                                <b>
+                                    AI Assistant
+                                </b>
+
+                                <span>
+                                    Ask questions about your
+                                    workspace
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </a>
+
+
+                        <button id="clearHistory">
+
+                            <div class="quick-icon">
+                                ⌫
+                            </div>
+
+                            <div>
+
+                                <b>
+                                    Clear History
+                                </b>
+
+                                <span>
+                                    Remove local records
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ================= HISTORY ================= -->
+
+            <section id="history" class="panel history-panel">
+
+                <div class="panel-head">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ACTIVITY
+                        </p>
+
+                        <h3>
+                            Recent Analyses
+                        </h3>
+
+                    </div>
+
+                    <input id="historySearch" placeholder="Search comments or categories...">
+
+                </div>
+
+
+                <div id="historyList"></div>
+
+            </section>
+
+
+            <!-- ================= AI ASSISTANT ================= -->
+
+            <section id="assistant" class="assistant-wrap">
+
+                <div class="assistant-copy">
+
+                    <p class="eyebrow">
+                        AI GUIDE
+                    </p>
+
+                    <h2>
+                        Need a hand?
+                    </h2>
+
+                    <p>
+                        Ask the assistant how to use
+                        CommentIQ, understand categories,
+                        or decide what to do with an analysis.
+                    </p>
+
+                </div>
+
+
+                <div class="chat-panel">
+
+                    <div id="chatMessages" class="chat-messages">
+
+                        <div class="bot-msg">
+
+                            Hi! I'm your CommentIQ assistant.
+                            Ask me anything about the workspace.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat-input">
+
+                        <input id="chatInput" placeholder="Ask a question...">
+
+                        <button id="chatSend">
+                            Send ↑
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer>
+
+                SMART AI COMMENT MANAGER ·
+                Built for intelligent conversations
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div id="toast" class="toast"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+    <script type="module" src="auth-check.js"></script>
+
+
+    <!-- SMALL DATE SCRIPT -->
+
+    <script>
+
+        const dateElement =
+            document.getElementById("dashboardDate");
+
+        if (dateElement) {
+
+            const today = new Date();
+
+            dateElement.textContent =
+                today.toLocaleDateString(
+                    "en-IN",
+                    {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                    }
+                );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
